@@ -1,8 +1,8 @@
 class Ccval < Formula
   desc "Validate commit messages against Conventional Commits rules"
   homepage "https://github.com/andrey-fomin/ccval"
-  url "https://github.com/andrey-fomin/ccval/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "7ae7e1355d4bf6666c52c16d4617c6830409208b09ce8074d73de588a6745660"
+  url "https://github.com/andrey-fomin/ccval/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "8a87eb7619bf17639ed00cf7ec3fd505a4f17d08141d14c33b687dac0931cfa7"
   license "Apache-2.0"
 
   depends_on "rust" => :build
