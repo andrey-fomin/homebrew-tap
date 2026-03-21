@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  formula:
+    name: Audit and test ccval
+    runs-on: macos-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v6
+
+      - name: Install Homebrew dependencies
+        run: |
+          brew update
+
+      - name: Tap local repo
+        run: |
+          brew tap --custom-remote andrey-fomin/tap "file://$GITHUB_WORKSPACE"
+
+      - name: Audit formula
+        run: |
+          brew audit --strict andrey-fomin/tap/ccval
+
+      - name: Install formula
+        run: |
+          brew install --build-from-source andrey-fomin/tap/ccval
+
+      - name: Test formula
+        run: |
+          brew test andrey-fomin/tap/ccval
